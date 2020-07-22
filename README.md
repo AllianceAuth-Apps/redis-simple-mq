@@ -8,10 +8,10 @@ This package contains a simple FIFO message queue based on Redis.
 
 ```python
 from redis import Redis
-from redismq import RedisMQ
+from simplemq import SimpleMQ
 
 conn = Redis()
-q = RedisMQ(conn, 'example_queue')
+q = SimpleMQ(conn, 'example_queue')
 q.enqueue('Hello, World!')
 message = q.dequeue()
 print(message)

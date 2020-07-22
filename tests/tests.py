@@ -1,6 +1,6 @@
 import unittest
 from redis import Redis
-from redismq import RedisMQ
+from simplemq import SimpleMQ
 
 
 class TestPQueue(unittest.TestCase):
@@ -9,7 +9,7 @@ class TestPQueue(unittest.TestCase):
         super(TestPQueue, cls).setUpClass()
 
         conn = Redis()
-        cls.q = RedisMQ(conn, "test_queue_0815")
+        cls.q = SimpleMQ(conn, "test_queue_0815")
 
     def setUp(self):
         # empty queue
@@ -20,7 +20,7 @@ class TestPQueue(unittest.TestCase):
 
     def test_init_with_wrong_conn_type(self):
         with self.assertRaises(TypeError):
-            RedisMQ("xxx", "yyy")
+            SimpleMQ("xxx", "yyy")
 
     def test_empty_queue_returns_none(self):
         self.assertIsNone(self.q.dequeue())

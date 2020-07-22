@@ -1,10 +1,11 @@
 from redis import Redis
+from typing import List, Optional
 
 
-class RedisMQ:
-    """Defines a FIFO message queue using Redis"""
+class SimpleMQ:
+    """Defines a simple FIFO message queue using Redis"""
 
-    def __init__(self, conn: Redis, name: str, base_name: str = "rqueue") -> None:
+    def __init__(self, conn: Redis, name: str, base_name: str = "my_app") -> None:
         """creates a queue on Redis with the given name
         
         Args:
@@ -38,7 +39,7 @@ class RedisMQ:
 
     def size(self) -> int:
         """return current number of messages in the queue"""
-        return self.conn.llen(self._redis_key())
+        return int(self.conn.llen(self._redis_key()))
 
     def enqueue(self, message: str) -> int:
         """enqueue one message int the queue
@@ -47,7 +48,7 @@ class RedisMQ:
         """
         self.conn.rpush(self._redis_key(), str(message))
 
-    def enqueue_bulk(self, messages: list) -> int:
+    def enqueue_bulk(self, messages: List[str]) -> int:
         """enqueue a list of messages into the queue at once
         
         returns size of the queue after enqueuing
@@ -58,7 +59,7 @@ class RedisMQ:
 
         return queue_size
 
-    def dequeue(self) -> str:
+    def dequeue(self) -> Optional[str]:
         """dequeue one message from the queue. returns None if empty"""
         value = self.conn.lpop(self._redis_key())
         if value is not None:
@@ -66,12 +67,12 @@ class RedisMQ:
         else:
             return None
 
-    def dequeue_bulk(self, max: int = None) -> list:
+    def dequeue_bulk(self, max: int = None) -> List[str]:
         """dequeue a list of message from the queue.
 
         return no more than max message from queue
         returns all messages int the queue if max is not specified
-        returns empty list if queue is empty
+        returns an empty list if queue is empty
         """
 
         if max is not None and int(max) < 0:
