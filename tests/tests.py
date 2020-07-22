@@ -8,8 +8,8 @@ class TestPQueue(unittest.TestCase):
     def setUpClass(cls):
         super(TestPQueue, cls).setUpClass()
 
-        conn = Redis()
-        cls.q = SimpleMQ(conn, "test_queue_0815")
+        cls.conn = Redis()
+        cls.q = SimpleMQ(cls.conn)
 
     def setUp(self):
         # empty queue
@@ -17,6 +17,10 @@ class TestPQueue(unittest.TestCase):
             y = self.q.dequeue()
             if y is None:
                 break
+
+    def test_create_queue_with_custom_name(self):
+        q = SimpleMQ(self.conn, "my_own_name")
+        self.assertEqual(q.name, "my_own_name")
 
     def test_init_with_wrong_conn_type(self):
         with self.assertRaises(TypeError):

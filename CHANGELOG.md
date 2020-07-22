@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased] - yyyy-mm-dd
 
+## [0.3.0] - 2020-07-23
+
+### Changes
+
+- Rename to redis-simple-mq / SimpleMQ
+- Moved to GitLab
+- Added missing tests
+- Removed `base_name` from `SimpleMQ()`
+- Changed `name` in `SimpleMQ()` to optional
+
 ## [0.2.0] - 2020-07-19
 
 ### Changes

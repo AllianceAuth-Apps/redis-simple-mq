@@ -1,8 +1,20 @@
-# Redis Message Queue
+# redis-simple-mq
 
-This package contains a simple FIFO message queue based on Redis.
+A simple message queue for Redis.
 
-![license](https://img.shields.io/github/license/ErikKalkoken/redismq) ![python](https://img.shields.io/badge/python-3.5%20|%203.6%20|%203.7%20|%203.8-informational) ![build](https://api.travis-ci.org/ErikKalkoken/redismq.svg?branch=master) [![codecov](https://codecov.io/gh/ErikKalkoken/redismq/branch/master/graph/badge.svg)](https://codecov.io/gh/ErikKalkoken/redismq)
+![release](https://img.shields.io/pypi/v/redis-simple-mq?label=release) ![python](https://img.shields.io/pypi/pyversions/redis-simple-mq) ![pipeline](https://gitlab.com/ErikKalkoken/redis-simple-mq/badges/master/pipeline.svg) ![coverage](https://gitlab.com/ErikKalkoken/redis-simple-mq/badges/master/coverage.svg) ![license](https://img.shields.io/badge/license-MIT-green) ![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)
+
+## Description
+
+This is a light-weight message queue based on Redis.
+
+Key features:
+
+- Class based API to the queue with all basic queue functions
+- Queue is implement as FIFO
+- All messages are stored and retrieved as UTF-8 strings
+- Bulk methods for enqueue and dequeue
+- No limint on the number of parallel queues
 
 ## Basic example
 
@@ -11,7 +23,7 @@ from redis import Redis
 from simple_mq import SimpleMQ
 
 conn = Redis()
-q = SimpleMQ(conn, 'example_queue')
+q = SimpleMQ(conn)
 q.enqueue('Hello, World!')
 message = q.dequeue()
 print(message)

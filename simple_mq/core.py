@@ -1,29 +1,40 @@
 from redis import Redis
+import secrets
+import string
 from typing import List, Optional
 
 
 class SimpleMQ:
     """Defines a simple FIFO message queue using Redis"""
 
-    def __init__(self, conn: Redis, name: str, base_name: str = "my_app") -> None:
+    REDIS_KEY_PREFIX = "REDIS_SIMPLE_MQ"
+    RANDOM_NAME_LENGTH = 16
+
+    def __init__(self, conn: Redis, name: str = None) -> None:
         """creates a queue on Redis with the given name
         
         Args:
         - conn: Redis connection object, e.g. conn = Redis()
-        - name: name of this queue
-        - base_name: name of this app which is added as prefix to the queue name on Redis
+        - name: optional name of this queue. If not defined a random ID will be generated.        
         """
 
         if not isinstance(conn, Redis):
             raise TypeError("conn must be of type Redis")
 
         self._conn = conn
-        self._name = str(name)
-        self._base_name = str(base_name)
+        if name is None:
+            self._name = "".join(
+                [
+                    secrets.choice(string.ascii_lowercase + string.digits)
+                    for _ in range(self.RANDOM_NAME_LENGTH)
+                ]
+            )
+        else:
+            self._name = str(name)
 
     def _redis_key(self) -> str:
-        """returns the full key used to address this queue on redis"""
-        return "{}:{}".format(self.base_name, self.name)
+        """returns the full key used to locate this queue on redis"""
+        return "{}_{}".format(self.REDIS_KEY_PREFIX, self.name)
 
     @property
     def conn(self) -> Redis:
@@ -32,10 +43,6 @@ class SimpleMQ:
     @property
     def name(self) -> str:
         return self._name
-
-    @property
-    def base_name(self) -> str:
-        return self._base_name
 
     def size(self) -> int:
         """return current number of messages in the queue"""
