@@ -1,5 +1,6 @@
 [run]
 branch = True
+include = */simple_mq/*
 
 [report]
 exclude_lines =

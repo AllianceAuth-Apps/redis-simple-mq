@@ -1,5 +1,5 @@
 from redis import Redis
-from simplemq import SimpleMQ
+from simple_mq import SimpleMQ
 
 conn = Redis()
 q = SimpleMQ(conn, "example_queue")

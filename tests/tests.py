@@ -1,6 +1,6 @@
 import unittest
 from redis import Redis
-from simplemq import SimpleMQ
+from simple_mq import SimpleMQ
 
 
 class TestPQueue(unittest.TestCase):
@@ -88,6 +88,12 @@ class TestPQueue(unittest.TestCase):
         self.q.enqueue_bulk(x_list)
         y_list = self.q.dequeue_bulk(2)
         self.assertListEqual(x_list[:2], y_list)
+
+    def test_dequeue_bulk_error(self):
+        x_list = ["apple", "kiwi", "lemon"]
+        self.q.enqueue_bulk(x_list)
+        with self.assertRaises(ValueError):
+            self.q.dequeue_bulk(-1)
 
 
 if __name__ == "__main__":

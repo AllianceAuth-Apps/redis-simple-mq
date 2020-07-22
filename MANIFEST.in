@@ -1,4 +1,4 @@
 include LICENSE
 include README.md
-recursive-include simplemq *.py
+recursive-include simple_mq *.py
 
