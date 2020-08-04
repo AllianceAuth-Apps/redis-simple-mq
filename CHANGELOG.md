@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased] - yyyy-mm-dd
 
+## [0.3.1] - 2020-08-04
+
+### Fixes
+
+- enqueue() does not return new size of queue
+
 ## [0.3.0] - 2020-07-23
 
 ### Changes

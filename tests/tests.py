@@ -34,19 +34,16 @@ class TestPQueue(unittest.TestCase):
 
     def test_queue_dequeue_one_empty(self):
         x = "precious"
-        self.q.enqueue(x)
+        self.assertEqual(self.q.enqueue(x), 1)
         self.assertEqual(self.q.size(), 1)
         y = self.q.dequeue()
         self.assertEqual(x, y)
 
-    def test_queue_dequeue_one_full(self):
-        self.q.enqueue("dummy_100")
-        self.q.enqueue("dummy_101")
-        self.q.enqueue("dummy_102")
-        q_size = self.q.size()
-        x = "precious"
-        self.q.enqueue(x)
-        self.assertEqual(self.q.size(), q_size + 1)
+    def test_enqueue_many(self):
+        self.assertEqual(self.q.enqueue("dummy_100"), 1)
+        self.assertEqual(self.q.enqueue("dummy_101"), 2)
+        self.assertEqual(self.q.enqueue("dummy_102"), 3)
+        self.assertEqual(self.q.size(), 3)
 
     def test_queue_dequeue_many(self):
         x_list = ["apple", "kiwi", "lemon"]

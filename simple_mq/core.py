@@ -11,7 +11,7 @@ class SimpleMQ:
     RANDOM_NAME_LENGTH = 16
 
     def __init__(self, conn: Redis, name: str = None) -> None:
-        """creates a queue on Redis with the given name
+        """Connects to a queue on Redis with the given name. Will create the queue if ti does not exist.
         
         Args:
         - conn: Redis connection object, e.g. conn = Redis()
@@ -53,7 +53,7 @@ class SimpleMQ:
         
         returns size of the queue after enqueuing
         """
-        self.conn.rpush(self._redis_key(), str(message))
+        return self.conn.rpush(self._redis_key(), str(message))
 
     def enqueue_bulk(self, messages: List[str]) -> int:
         """enqueue a list of messages into the queue at once
