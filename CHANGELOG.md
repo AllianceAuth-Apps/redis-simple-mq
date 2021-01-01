@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 
 - New method `clear()` removes all messages form a queue
+- pre-commit with Black, Flake8, EOFs
 
 ### Changes
 

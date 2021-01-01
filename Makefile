@@ -2,11 +2,11 @@ appname = redis-simple_mq
 package = simple_mq
 
 help:
-	@echo "Makefile for $(appname)"	
+	@echo "Makefile for $(appname)"
 
 coverage:
 	coverage run tests/tests.py && coverage html && coverage report
-	
+
 pylint:
 	pylint --load-plugins pylint_django $(package)
 

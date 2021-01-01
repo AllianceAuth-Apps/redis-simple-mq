@@ -1,4 +1,5 @@
 stages:
+- pre-commit
 - test
 - deploy
 
@@ -9,25 +10,32 @@ before_script:
 - python -V
 - pip install tox
 
+pre-commit-check:
+  stage: pre-commit
+  image: python:3.6-buster
+  variables:
+    PRE_COMMIT_HOME: ${CI_PROJECT_DIR}/.cache/pre-commit
+  cache:
+    paths:
+      - ${PRE_COMMIT_HOME}
+  script:
+    - pip install pre-commit
+    - pre-commit run --all-files
+
 test-3.6:
   image: python:3.6-buster
-  script:  
+  script:
   - tox -e py36
 
 test-3.7:
   image: python:3.7-buster
-  script:  
+  script:
   - tox -e py37
 
 test-3.8:
   image: python:3.8-buster
-  script:  
+  script:
   - tox -e py38
-
-test-linter:
-  image: python:3.8-buster
-  script:  
-  - tox -e linter
 
 deploy-pypi:
   stage: deploy
