@@ -18,7 +18,7 @@ testing_extras = [
 
 setup(
     name="redis-simple-mq",
-    version="0.3.1",
+    version="0.4.0",
     packages=find_packages(),
     include_package_data=True,
     license="MIT",
@@ -33,12 +33,11 @@ setup(
         "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
         "Programming Language :: Python",
-        "Programming Language :: Python :: 3.5",
         "Programming Language :: Python :: 3.6",
         "Programming Language :: Python :: 3.7",
         "Programming Language :: Python :: 3.8",
     ],
-    python_requires="~=3.5",
+    python_requires="~=3.6",
     install_requires=install_requires,
     extras_require={"testing": testing_extras},
 )

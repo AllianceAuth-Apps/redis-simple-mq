@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - New method `clear()` removes all messages form a queue
 
+### Changes
+
+- Removed support for Python 3.5
+
 ## [0.3.1] - 2020-08-04
 
 ### Fixes
