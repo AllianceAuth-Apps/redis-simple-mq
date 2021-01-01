@@ -96,6 +96,23 @@ class TestPQueue(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.q.dequeue_bulk(-1)
 
+    def test_clear_full_queue(self):
+        self.q.enqueue("dummy_100")
+        self.q.enqueue("dummy_100")
+        self.assertEqual(self.q.size(), 2)
+
+        result = self.q.clear()
+
+        self.assertEqual(result, 2)
+        self.assertEqual(self.q.size(), 0)
+
+    def test_clear_empty_queue(self):
+        self.assertEqual(self.q.size(), 0)
+
+        result = self.q.clear()
+
+        self.assertEqual(result, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased] - yyyy-mm-dd
 
+## [0.4.0] - 2021-01-01
+
+### Added
+
+- New method `clear()` removes all messages form a queue
+
 ## [0.3.1] - 2020-08-04
 
 ### Fixes

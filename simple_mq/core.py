@@ -12,10 +12,10 @@ class SimpleMQ:
 
     def __init__(self, conn: Redis, name: str = None) -> None:
         """Connects to a queue on Redis with the given name. Will create the queue if ti does not exist.
-        
+
         Args:
         - conn: Redis connection object, e.g. conn = Redis()
-        - name: optional name of this queue. If not defined a random ID will be generated.        
+        - name: optional name of this queue. If not defined a random ID will be generated.
         """
 
         if not isinstance(conn, Redis):
@@ -48,16 +48,30 @@ class SimpleMQ:
         """return current number of messages in the queue"""
         return int(self.conn.llen(self._redis_key()))
 
+    def clear(self) -> int:
+        """deletes all messages from the given queue.
+        Returns number of cleared messages.
+        """
+        total = 0
+        while True:
+            message = self.dequeue()
+            if message is None:
+                break
+            else:
+                total += 1
+
+        return total
+
     def enqueue(self, message: str) -> int:
         """enqueue one message int the queue
-        
+
         returns size of the queue after enqueuing
         """
         return self.conn.rpush(self._redis_key(), str(message))
 
     def enqueue_bulk(self, messages: List[str]) -> int:
         """enqueue a list of messages into the queue at once
-        
+
         returns size of the queue after enqueuing
         """
         queue_size = None
