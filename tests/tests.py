@@ -1,5 +1,7 @@
 import unittest
+
 from redis import Redis
+
 from simple_mq import SimpleMQ
 
 

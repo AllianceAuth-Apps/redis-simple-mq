@@ -1,7 +1,8 @@
-from redis import Redis
 import secrets
 import string
 from typing import List, Optional
+
+from redis import Redis
 
 
 class SimpleMQ:
