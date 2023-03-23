@@ -6,24 +6,25 @@ from redis import Redis
 
 
 class SimpleMQ:
-    """Defines a simple FIFO message queue using Redis"""
+    """A simple FIFO message queue using Redis."""
 
     REDIS_KEY_PREFIX = "REDIS_SIMPLE_MQ"
     RANDOM_NAME_LENGTH = 16
 
-    def __init__(self, conn: Redis, name: str = None) -> None:
-        """Connects to a queue on Redis with the given name. Will create the queue if ti does not exist.
+    def __init__(self, conn: Redis, name: str = "") -> None:
+        """Connect to a queue on Redis with the given name.
+        Will create the queue if it does not exist.
 
         Args:
         - conn: Redis connection object, e.g. conn = Redis()
-        - name: optional name of this queue. If not defined a random ID will be generated.
+        - name: Name of this queue. If not defined a random ID will be generated.
         """
 
         if not isinstance(conn, Redis):
             raise TypeError("conn must be of type Redis")
 
         self._conn = conn
-        if name is None:
+        if not name:
             self._name = "".join(
                 [
                     secrets.choice(string.ascii_lowercase + string.digits)
@@ -34,7 +35,7 @@ class SimpleMQ:
             self._name = str(name)
 
     def _redis_key(self) -> str:
-        """returns the full key used to locate this queue on redis"""
+        """Full key used to locate this queue on redis."""
         return "{}_{}".format(self.REDIS_KEY_PREFIX, self.name)
 
     @property
@@ -46,13 +47,11 @@ class SimpleMQ:
         return self._name
 
     def size(self) -> int:
-        """return current number of messages in the queue"""
+        """Current number of messages in the queue"""
         return int(self.conn.llen(self._redis_key()))
 
     def clear(self) -> int:
-        """deletes all messages from the given queue.
-        Returns number of cleared messages.
-        """
+        """Purge all messages from the queue and return count of cleared messages."""
         total = 0
         while True:
             message = self.dequeue()
@@ -64,16 +63,15 @@ class SimpleMQ:
         return total
 
     def enqueue(self, message: str) -> int:
-        """enqueue one message int the queue
-
-        returns size of the queue after enqueuing
+        """Enqueue one message into the queue
+        and return size of the queue after enqueuing.
         """
         return self.conn.rpush(self._redis_key(), str(message))
 
-    def enqueue_bulk(self, messages: List[str]) -> int:
-        """enqueue a list of messages into the queue at once
+    def enqueue_bulk(self, messages: List[str]) -> Optional[int]:
+        """Enqueue a list of messages into the queue at once.
 
-        returns size of the queue after enqueuing
+        Return size of the queue after enqueuing or None if list was empty.
         """
         queue_size = None
         for x in list(messages):
@@ -82,21 +80,19 @@ class SimpleMQ:
         return queue_size
 
     def dequeue(self) -> Optional[str]:
-        """dequeue one message from the queue. returns None if empty"""
+        """Dequeue one message from the queue. Return None if queue was empty."""
         value = self.conn.lpop(self._redis_key())
         if value is not None:
             return value.decode("utf8")
-        else:
-            return None
+        return None
 
-    def dequeue_bulk(self, max: int = None) -> List[str]:
-        """dequeue a list of message from the queue.
+    def dequeue_bulk(self, max: Optional[int] = None) -> List[str]:
+        """Dequeue a list of message from the queue.
 
-        return no more than max message from queue
-        returns all messages int the queue if max is not specified
-        returns an empty list if queue is empty
+        Return no more than max message from queue
+        or return all messages if max is not specified.
+        Returns an empty list if queue is empty.
         """
-
         if max is not None and int(max) < 0:
             raise ValueError("max can not be negative")
 
