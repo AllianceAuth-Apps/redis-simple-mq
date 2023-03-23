@@ -36,7 +36,7 @@ class SimpleMQ:
 
     def _redis_key(self) -> str:
         """Full key used to locate this queue on redis."""
-        return "{}_{}".format(self.REDIS_KEY_PREFIX, self.name)
+        return f"{self.REDIS_KEY_PREFIX}_{self.name}"
 
     @property
     def conn(self) -> Redis:
