@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased] - yyyy-mm-dd
 
+## [0.5.0] - tbd
+
+### Changed
+
+- Dropped support for Python < 3.8
+- Added support for Python 3.9 & 3.10
+- Switched packaging configuration to setup.cfg
+
 ## [0.4.0] - 2021-01-01
 
 ### Added
