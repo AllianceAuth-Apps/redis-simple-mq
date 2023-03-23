@@ -1,5 +1,5 @@
 stages:
-- pre-commit
+- checks
 - test
 - deploy
 
@@ -11,8 +11,8 @@ before_script:
 - pip install tox
 
 pre-commit-check:
-  stage: pre-commit
-  image: python:3.6-buster
+  stage: checks
+  image: python:3.10-buster
   variables:
     PRE_COMMIT_HOME: ${CI_PROJECT_DIR}/.cache/pre-commit
   cache:
@@ -22,31 +22,37 @@ pre-commit-check:
     - pip install pre-commit
     - pre-commit run --all-files
 
-test-3.6:
-  image: python:3.6-buster
-  script:
-  - tox -e py36
-
-test-3.7:
-  image: python:3.7-buster
-  script:
-  - tox -e py37
-
 test-3.8:
+  needs: []
   image: python:3.8-buster
   script:
   - tox -e py38
+  - bash <(curl -s https://codecov.io/bash)
+
+test-3.9:
+  needs: []
+  image: python:3.9-buster
+  script:
+  - tox -e py39
+  - bash <(curl -s https://codecov.io/bash)
+
+test-3.10:
+  needs: []
+  image: python:3.10-buster
+  script:
+  - tox -e py310
+  - bash <(curl -s https://codecov.io/bash)
 
 deploy-pypi:
   stage: deploy
-  image: python:3.7-buster
+  image: python:3.10-buster
 
   before_script:
-    - pip install twine
+    - pip install twine wheel build
 
   script:
-    - python setup.py sdist
-    - twine upload dist/*
+    - python -m build
+    - python -m twine upload dist/*
 
   only:
     - tags
