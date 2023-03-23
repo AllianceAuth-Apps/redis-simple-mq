@@ -26,7 +26,7 @@ class TestPQueue(unittest.TestCase):
 
     def test_init_with_wrong_conn_type(self):
         with self.assertRaises(TypeError):
-            SimpleMQ("xxx", "yyy")
+            SimpleMQ("xxx", "yyy")  # type: ignore
 
     def test_empty_queue_returns_none(self):
         self.assertIsNone(self.q.dequeue())

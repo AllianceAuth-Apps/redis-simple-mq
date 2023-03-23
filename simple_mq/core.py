@@ -1,6 +1,6 @@
 import secrets
 import string
-from typing import List, Optional
+from typing import Iterable, List, Optional
 
 from redis import Redis
 
@@ -59,7 +59,6 @@ class SimpleMQ:
                 break
             else:
                 total += 1
-
         return total
 
     def enqueue(self, message: str) -> int:
@@ -68,15 +67,14 @@ class SimpleMQ:
         """
         return self.conn.rpush(self._redis_key(), str(message))
 
-    def enqueue_bulk(self, messages: List[str]) -> Optional[int]:
+    def enqueue_bulk(self, messages: Iterable[str]) -> Optional[int]:
         """Enqueue a list of messages into the queue at once.
 
         Return size of the queue after enqueuing or None if list was empty.
         """
         queue_size = None
-        for x in list(messages):
-            queue_size = self.enqueue(x)
-
+        for elem in messages:
+            queue_size = self.enqueue(elem)
         return queue_size
 
     def dequeue(self) -> Optional[str]:
@@ -96,7 +94,7 @@ class SimpleMQ:
         if max is not None and int(max) < 0:
             raise ValueError("max can not be negative")
 
-        messages = list()
+        messages = []
         n = 0
         while True:
             if max is not None and n == int(max):
@@ -108,5 +106,4 @@ class SimpleMQ:
                     break
                 else:
                     messages.append(x)
-
         return messages
