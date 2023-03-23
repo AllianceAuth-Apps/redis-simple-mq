@@ -21,7 +21,8 @@ Key features:
 - Queue is implement as FIFO
 - All messages are stored and retrieved as UTF-8 strings
 - Bulk methods for enqueue and dequeue
-- No limint on the number of parallel queues
+- No limit on the number of parallel queues
+- Fully tested
 
 ## Basic example
 
