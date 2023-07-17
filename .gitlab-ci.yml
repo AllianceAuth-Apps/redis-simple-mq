@@ -59,6 +59,13 @@ test-py311:
     - tox -e py311
     - bash <(curl -s https://codecov.io/bash)
 
+test-docs:
+  extends: .tox_setup
+  image: python:3.8-bullseye
+  script:
+    - tox -e docs
+    - bash <(curl -s https://codecov.io/bash)
+
 pypi:
   stage: deploy
   image: python:3.10-bullseye

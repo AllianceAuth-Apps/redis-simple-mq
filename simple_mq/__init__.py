@@ -1,4 +1,4 @@
-""""Simple message queue based on Redis"."""
+"""Simple message queue based on Redis."""
 
 from .core import SimpleMQ
 
