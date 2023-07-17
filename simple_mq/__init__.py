@@ -1,1 +1,3 @@
-from .core import SimpleMQ  # noqa
+from .core import SimpleMQ
+
+__all__ = ["SimpleMQ"]

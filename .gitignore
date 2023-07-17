@@ -12,3 +12,4 @@ coverage.xml
 .tox/
 htmlcov/
 .mypy_cache
+venv/
