@@ -1,3 +1,5 @@
+"""Core logic for simple mq."""
+
 import secrets
 import string
 from typing import Iterable, List, Optional
@@ -40,10 +42,12 @@ class SimpleMQ:
 
     @property
     def conn(self) -> Redis:
+        """Return redis connection."""
         return self._conn
 
     @property
     def name(self) -> str:
+        """Return name."""
         return self._name
 
     def size(self) -> int:
@@ -57,8 +61,7 @@ class SimpleMQ:
             message = self.dequeue()
             if message is None:
                 break
-            else:
-                total += 1
+            total += 1
         return total
 
     def enqueue(self, message: str) -> int:
@@ -95,15 +98,13 @@ class SimpleMQ:
             raise ValueError("max can not be negative")
 
         messages = []
-        n = 0
+        i = 0
         while True:
-            if max is not None and n == int(max):
+            if max is not None and i == int(max):
                 break
-            else:
-                n += 1
-                x = self.dequeue()
-                if x is None:
-                    break
-                else:
-                    messages.append(x)
+            i += 1
+            data = self.dequeue()
+            if data is None:
+                break
+            messages.append(data)
         return messages

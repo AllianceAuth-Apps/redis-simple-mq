@@ -37,3 +37,16 @@ name = "simple_mq"
 
 [tool.isort]
 profile = "black"
+
+[tool.pylint.'MASTER']
+ignore-patterns = ["__init__.py"]
+ignore-paths = ["^.*/tests/.*$"]
+
+[tool.pylint.'BASIC']
+good-names = ["i", "j", "k", "ex"]
+
+[tool.pylint.'FORMAT']
+max-line-length = 120
+
+# [tool.pylint.'MESSAGES CONTROL']
+# disable = ["R0902", "R0903"]
