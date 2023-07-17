@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [1.0.0] - TBD
 
+### Added
+
+- Add support for Python 3.11
+
 ### Changed
 
 - Migrated build process to PEP 621

@@ -1,18 +1,11 @@
 stages:
-- checks
-- test
-- deploy
+  - checks
+  - test
+  - deploy
 
-before_script:
-- apt-get update
-- apt-get install redis-server -y
-- redis-server --daemonize yes
-- python -V
-- pip install tox
-
-pre-commit-check:
+pre-commit:
   stage: checks
-  image: python:3.10-buster
+  image: python:3.10-bullseye
   variables:
     PRE_COMMIT_HOME: ${CI_PROJECT_DIR}/.cache/pre-commit
   cache:
@@ -22,37 +15,59 @@ pre-commit-check:
     - pip install pre-commit
     - pre-commit run --all-files
 
-test-3.8:
-  needs: []
-  image: python:3.8-buster
-  script:
-  - tox -e py38
-  - bash <(curl -s https://codecov.io/bash)
+.tox_setup:
+  before_script:
+    - apt-get update
+    - apt-get install redis-server -y
+    - redis-server --daemonize yes
+    - python -V
+    - pip install tox
 
-test-3.9:
-  needs: []
-  image: python:3.9-buster
-  script:
-  - tox -e py39
-  - bash <(curl -s https://codecov.io/bash)
+# pylint:
+#   stage: checks
+#   extends: .tox_setup
+#   image: python:3.10-bullseye
+#   script:
+#     - tox -e pylint
 
-test-3.10:
-  needs: []
-  image: python:3.10-buster
+test-py38:
+  extends: .tox_setup
+  image: python:3.8-bullseye
   script:
-  - tox -e py310
-  - bash <(curl -s https://codecov.io/bash)
+    - tox -e py38
+    - bash <(curl -s https://codecov.io/bash)
 
-deploy-pypi:
+test-py39:
+  extends: .tox_setup
+  image: python:3.9-bullseye
+  script:
+    - tox -e py39
+    - bash <(curl -s https://codecov.io/bash)
+
+test-py310:
+  extends: .tox_setup
+  image: python:3.10-bullseye
+  script:
+    - tox -e py310
+    - bash <(curl -s https://codecov.io/bash)
+
+test-py311:
+  extends: .tox_setup
+  image: python:3.11-bullseye
+  script:
+    - tox -e py311
+    - bash <(curl -s https://codecov.io/bash)
+
+pypi:
   stage: deploy
-  image: python:3.10-buster
+  image: python:3.10-bullseye
 
   before_script:
-    - pip install twine wheel build
+    - pip install build twine
 
   script:
     - python -m build
-    - python -m twine upload dist/*
+    - twine upload dist/*
 
   only:
     - tags
