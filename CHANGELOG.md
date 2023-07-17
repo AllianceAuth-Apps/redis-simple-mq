@@ -11,12 +11,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 
-- Add support for Python 3.11
+- Added support for Python 3.11
+- Added docs on ReadTheDocs
+- Added pylint linter
 
 ### Changed
 
-- BREAKING CHANGE: SimpleMQ.dequeue_bulk(): Renamed `max` parameter to `max_messages`
+- BREAKING CHANGE: SimpleMQ.dequeue_bulk(): Renamed parameter `max` to `max_messages`
 - Migrated build process to PEP 621
+- Moved source code package in `src` folder
 
 ## [0.5.0] - 2023-03-23
 
