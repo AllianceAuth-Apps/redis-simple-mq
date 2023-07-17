@@ -87,20 +87,20 @@ class SimpleMQ:
             return value.decode("utf8")
         return None
 
-    def dequeue_bulk(self, max: Optional[int] = None) -> List[str]:
+    def dequeue_bulk(self, max_messages: Optional[int] = None) -> List[str]:
         """Dequeue a list of message from the queue.
 
         Return no more than max message from queue
         or return all messages if max is not specified.
         Returns an empty list if queue is empty.
         """
-        if max is not None and int(max) < 0:
-            raise ValueError("max can not be negative")
+        if max_messages is not None and int(max_messages) < 0:
+            raise ValueError("max_messages can not be negative")
 
         messages = []
         i = 0
         while True:
-            if max is not None and i == int(max):
+            if max_messages is not None and i == int(max_messages):
                 break
             i += 1
             data = self.dequeue()
