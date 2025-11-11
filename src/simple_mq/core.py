@@ -6,6 +6,9 @@ from typing import Iterable, List, Optional
 
 from redis import Redis
 
+# TODO: Consider removing the automatic name generation, because not that useful
+# TODO: Consider making this private / removing the property
+
 
 class SimpleMQ:
     """A simple FIFO message queue using Redis."""
