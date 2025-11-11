@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased] - yyyy-mm-dd
 
+## [1.1.0] - 2025-11-11
+
+### Added
+
+- Added support for Python 3.12 & 3.13
+
+### Changed
+
+- Improved performance of clear() for large queues
+
 ## [1.0.0] - 2023-07-17
 
 ### Added

@@ -8,17 +8,12 @@ from simple_mq import SimpleMQ
 class TestPQueue(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        super(TestPQueue, cls).setUpClass()
-
+        super().setUpClass()
         cls.conn = Redis()
         cls.q = SimpleMQ(cls.conn)
 
     def setUp(self):
-        # empty queue
-        while True:
-            y = self.q.dequeue()
-            if y is None:
-                break
+        self.q.clear()
 
     def test_create_queue_with_custom_name(self):
         q = SimpleMQ(self.conn, "my_own_name")

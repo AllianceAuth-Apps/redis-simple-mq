@@ -6,6 +6,9 @@ from typing import Iterable, List, Optional
 
 from redis import Redis
 
+# TODO: Consider removing the automatic name generation, because not that useful
+# TODO: Consider making this private / removing the property
+
 
 class SimpleMQ:
     """A simple FIFO message queue using Redis."""
@@ -35,10 +38,7 @@ class SimpleMQ:
             )
         else:
             self._name = str(name)
-
-    def _redis_key(self) -> str:
-        """Full key used to locate this queue on redis."""
-        return f"{self.REDIS_KEY_PREFIX}_{self.name}"
+        self._redis_key = f"{self.REDIS_KEY_PREFIX}_{self.name}"
 
     @property
     def conn(self) -> Redis:
@@ -51,24 +51,20 @@ class SimpleMQ:
         return self._name
 
     def size(self) -> int:
-        """Current number of messages in the queue"""
-        return int(self.conn.llen(self._redis_key()))
+        """Return current number of messages in the queue."""
+        return int(self.conn.llen(self._redis_key))
 
     def clear(self) -> int:
         """Purge all messages from the queue and return count of cleared messages."""
-        total = 0
-        while True:
-            message = self.dequeue()
-            if message is None:
-                break
-            total += 1
+        total = self.size()
+        self.conn.ltrim(self._redis_key, 1, 0)
         return total
 
     def enqueue(self, message: str) -> int:
         """Enqueue one message into the queue
         and return size of the queue after enqueuing.
         """
-        return self.conn.rpush(self._redis_key(), str(message))
+        return self.conn.rpush(self._redis_key, str(message))
 
     def enqueue_bulk(self, messages: Iterable[str]) -> Optional[int]:
         """Enqueue a list of messages into the queue at once.
@@ -82,7 +78,7 @@ class SimpleMQ:
 
     def dequeue(self) -> Optional[str]:
         """Dequeue one message from the queue. Return None if queue was empty."""
-        value = self.conn.lpop(self._redis_key())
+        value = self.conn.lpop(self._redis_key)
         if value is not None:
             return value.decode("utf8")
         return None

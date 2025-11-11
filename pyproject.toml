@@ -6,15 +6,10 @@ build-backend = "flit_core.buildapi"
 name = "redis-simple-mq"
 dynamic = ["version", "description"]
 readme = "README.md"
-license = {file = "LICENSE"}
+license = { file = "LICENSE" }
 requires-python = ">=3.8"
-authors = [
-    { name = "Erik Kalkoken", email = "kalkoken87@gmail.com" },
-]
-keywords = [
-    "queue",
-    "redis",
-]
+authors = [{ name = "Erik Kalkoken", email = "kalkoken87@gmail.com" }]
+keywords = ["queue", "redis"]
 classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
@@ -24,10 +19,10 @@ classifiers = [
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
 ]
-dependencies = [
-    "redis",
-]
+dependencies = ["redis"]
 
 [project.urls]
 Homepage = "https://gitlab.com/ErikKalkoken/redis-simple-mq"
@@ -48,5 +43,5 @@ good-names = ["i", "j", "k", "ex"]
 [tool.pylint.'FORMAT']
 max-line-length = 120
 
-# [tool.pylint.'MESSAGES CONTROL']
-# disable = ["R0902", "R0903"]
+[tool.pylint.'MESSAGES CONTROL']
+disable = ["fixme"]
