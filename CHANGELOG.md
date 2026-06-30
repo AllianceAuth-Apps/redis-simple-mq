@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased] - yyyy-mm-dd
 
+## [2.0.0] - 2026-06-30
+
+### Changed
+
+- BREAKING CHANGE: Dropped support for Python 3.8
+- BREAKING CHANGE: Dropped support for Python 3.9
+
 ## [1.1.0] - 2025-11-11
 
 ### Added
