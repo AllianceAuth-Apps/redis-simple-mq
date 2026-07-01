@@ -8,7 +8,7 @@ dynamic = ["version", "description"]
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
-authors = [{ name = "Erik Kalkoken", email = "kalkoken87@gmail.com" }]
+authors = [{ name = "Erik Kalkoken", email = "erik.kalkoken@gmail.com" }]
 keywords = ["queue", "redis"]
 classifiers = [
     "Intended Audience :: Developers",
@@ -23,7 +23,7 @@ classifiers = [
 dependencies = ["redis"]
 
 [project.urls]
-Homepage = "https://gitlab.com/ErikKalkoken/redis-simple-mq"
+Homepage = "https://github.com/AllianceAuth-Apps/redis-simple-mq"
 
 [tool.flit.module]
 name = "simple_mq"
