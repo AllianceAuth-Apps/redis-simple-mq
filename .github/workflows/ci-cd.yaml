@@ -71,7 +71,7 @@ jobs:
       - name: Verify that redis is up
         run: redis-cli ping
 
-      - name: Run Pylint
+      - name: Build docs
         run: |
           pip install tox
           tox -e docs
