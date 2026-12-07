@@ -43,7 +43,6 @@ extensions = [
     "sphinx.ext.doctest",
     "sphinx.ext.coverage",
     "sphinx.ext.napoleon",
-    "myst_parser",
 ]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -86,13 +85,13 @@ html_theme = "alabaster"
 # documentation.
 #
 html_theme_options = {
-    "description": ("Simple message queue based on Redis."),
+    "description": ("A simple, lightweight message queue for Redis."),
     "fixed_sidebar": True,
     "badge_branch": "master",
     "show_powered_by": False,
     "sidebar_collapse": True,
     "extra_nav_links": {
-        "Report Issues": "https://gitlab.com/ErikKalkoken/redis-simple-mq/-/issues",
+        "Report Issues": "https://github.com/AllianceAuth-Apps/redis-simple-mq/issues",
     },
 }
 
@@ -116,7 +115,7 @@ html_css_files = ["custom.css"]
 # -- Options for HTMLHelp output ---------------------------------------------
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = "dhooks-litedoc"
+htmlhelp_basename = "redis-simple-mqdoc"
 
 
 # -- Options for LaTeX output ------------------------------------------------
@@ -142,8 +141,8 @@ latex_elements = {
 latex_documents = [
     (
         master_doc,
-        "dhooks-lite.tex",
-        "dhooks-lite Documentation",
+        "redis-simple-mq.tex",
+        "redis-simple-mq Documentation",
         "Erik Kalkoken",
         "manual",
     ),
@@ -154,7 +153,9 @@ latex_documents = [
 
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
-man_pages = [(master_doc, "dhooks-lite", "dhooks-lite Documentation", [author], 1)]
+man_pages = [
+    (master_doc, "redis-simple-mq", "redis-simple-mq Documentation", [author], 1)
+]
 
 
 # -- Options for Texinfo output ----------------------------------------------
@@ -165,11 +166,11 @@ man_pages = [(master_doc, "dhooks-lite", "dhooks-lite Documentation", [author], 
 texinfo_documents = [
     (
         master_doc,
-        "dhooks-lite",
-        "dhooks-lite Documentation",
+        "redis-simple-mq",
+        "redis-simple-mq Documentation",
         author,
-        "dhooks-lite",
-        "One line description of project.",
+        "redis-simple-mq",
+        "A simple, lightweight message queue for Redis.",
         "Miscellaneous",
     ),
 ]
@@ -195,6 +196,3 @@ epub_exclude_files = ["search.html"]
 
 # -- Extension configuration -------------------------------------------------
 autoclass_content = "both"
-
-# -- MyST parser
-myst_heading_anchors = 3

@@ -1,40 +1,54 @@
-# redis-simple-mq
+<div align="center">
 
-A simple message queue for Redis.
+<h1>redis-simple-mq</h1>
 
 [![release](https://img.shields.io/pypi/v/redis-simple-mq?label=release)](https://pypi.org/project/redis-simple-mq/)
 [![python](https://img.shields.io/pypi/pyversions/redis-simple-mq)](https://pypi.org/project/redis-simple-mq/)
-[![CI/CD Pipeline](https://github.com/AllianceAuth-Apps/redis-simple-mq/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/redis-simple-mq/actions/workflows/ci-cd.yaml)
+[![CI/CD](https://github.com/AllianceAuth-Apps/redis-simple-mq/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/redis-simple-mq/actions/workflows/ci-cd.yaml)
 [![codecov](https://codecov.io/github/AllianceAuth-Apps/redis-simple-mq/graph/badge.svg?token=UXznf2UcmN)](https://codecov.io/github/AllianceAuth-Apps/redis-simple-mq)
-[![Documentation Status](https://readthedocs.org/projects/redis-simple-mq/badge/?version=latest)](https://redis-simple-mq.readthedocs.io/en/latest/?badge=latest)
 [![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/AllianceAuth-Apps/redis-simple-mq#MIT-1-ov-file)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
 [![chat](https://img.shields.io/discord/790364535294132234)](https://discord.gg/zmh52wnfvM)
 
-## Description
+A simple, lightweight message queue for Redis.
 
-This is a light-weight message queue based on Redis.
+**[Documentation](https://redis-simple-mq.readthedocs.io/en/stable/)** · **[API](https://redis-simple-mq.readthedocs.io/en/stable/api.html)** · **[Discord](https://discord.gg/zmh52wnfvM)**
 
-Key features:
+</div>
 
-- Class based API to the queue with all basic queue functions
-- Queue is implement as FIFO
-- All messages are stored and retrieved as UTF-8 strings
-- Bulk methods for enqueue and dequeue
-- No limit on the number of parallel queues
-- Fully tested
+## Features
 
-## Basic example
+- **Simple API**: One class to enqueue, dequeue, count and clear messages, one at a time or in bulk
+- **FIFO**: Messages are dequeued in the order they were enqueued
+- **Text messages**: Messages are stored and returned as UTF-8 strings
+- **Shared by name**: Processes using the same queue name share one queue
+- **Safe with many consumers**: Each message is delivered to only one consumer
+- **Unlimited queues**: Use as many queues in parallel as you need, each stored as one Redis key
+
+## Quick start
+
+```sh
+pip install redis-simple-mq
+```
 
 ```python
 from redis import Redis
 from simple_mq import SimpleMQ
 
-conn = Redis()
-q = SimpleMQ(conn)
+q = SimpleMQ(Redis(), name="my-queue")
 q.enqueue("Hello, World!")
-message = q.dequeue()
-print(message)
+print(q.dequeue())  # Hello, World!
 ```
 
-See also the examples folder for examples.
+See the [API reference](https://redis-simple-mq.readthedocs.io/en/stable/api.html) for all methods and the [examples](https://github.com/AllianceAuth-Apps/redis-simple-mq/tree/master/examples) folder.
+
+## Used by
+
+- [Killtracker](https://github.com/AllianceAuth-Apps/aa-killtracker)
+- [Structures](https://github.com/AllianceAuth-Apps/aa-structures)
+- [Structure Timers](https://github.com/AllianceAuth-Apps/aa-structuretimers)
+
+## Support & Contribution
+
+For bugs and feature requests, please open an [issue](https://github.com/AllianceAuth-Apps/redis-simple-mq/issues). For questions, join our [Discord](https://discord.gg/zmh52wnfvM) server.
+
+Contributions are welcome! Please discuss your idea on Discord first.

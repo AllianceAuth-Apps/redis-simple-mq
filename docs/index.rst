@@ -1,13 +1,30 @@
-.. dhooks-lite documentation master file, created by
-   sphinx-quickstart on Mon Nov 11 23:39:47 2019.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+===============
+redis-simple-mq
+===============
 
-.. include:: ../README.md
-   :parser: myst_parser.sphinx_
+A simple, lightweight message queue for Redis.
+
+`GitHub <https://github.com/AllianceAuth-Apps/redis-simple-mq>`_ · `Discord <https://discord.gg/zmh52wnfvM>`_
+
+Quick start
+===========
+
+.. code-block:: sh
+
+    pip install redis-simple-mq
+
+.. code-block:: python
+
+    from redis import Redis
+    from simple_mq import SimpleMQ
+
+    q = SimpleMQ(Redis(), name="my-queue")
+    q.enqueue("Hello, World!")
+    print(q.dequeue())  # Hello, World!
+
+See the :doc:`api` for all methods.
 
 .. toctree::
-   :hidden:
    :maxdepth: 3
 
    api
