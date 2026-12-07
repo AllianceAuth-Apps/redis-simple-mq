@@ -30,6 +30,8 @@ A simple, lightweight message queue for Redis.
 pip install redis-simple-mq
 ```
 
+Requires Redis 6.2 or later.
+
 ```python
 from redis import Redis
 from simple_mq import SimpleMQ

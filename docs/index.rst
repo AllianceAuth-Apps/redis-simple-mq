@@ -13,6 +13,8 @@ Quick start
 
     pip install redis-simple-mq
 
+Requires Redis 6.2 or later.
+
 .. code-block:: python
 
     from redis import Redis
