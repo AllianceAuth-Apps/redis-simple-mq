@@ -22,7 +22,7 @@ jobs:
     needs: [pre-commit]
     strategy:
       matrix:
-        python-version: ["10", "11", "12", "13"]
+        python-version: ["10", "11", "12", "13", "14"]
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -71,7 +71,7 @@ jobs:
       - name: Verify that redis is up
         run: redis-cli ping
 
-      - name: Run Pylint
+      - name: Build docs
         run: |
           pip install tox
           tox -e docs
