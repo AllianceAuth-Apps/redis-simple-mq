@@ -111,5 +111,36 @@ class TestPQueue(unittest.TestCase):
         self.assertEqual(result, 0)
 
 
+class TestDecodeResponses(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.q = SimpleMQ(Redis(decode_responses=True))
+
+    def setUp(self):
+        self.q.clear()
+
+    def test_dequeue(self):
+        # given
+        self.q.enqueue("precious")
+
+        # when
+        result = self.q.dequeue()
+
+        # then
+        self.assertEqual(result, "precious")
+        self.assertEqual(self.q.size(), 0)
+
+    def test_dequeue_bulk(self):
+        # given
+        self.q.enqueue_bulk(["apple", "kiwi"])
+
+        # when
+        result = self.q.dequeue_bulk()
+
+        # then
+        self.assertListEqual(result, ["apple", "kiwi"])
+
+
 if __name__ == "__main__":
     unittest.main()

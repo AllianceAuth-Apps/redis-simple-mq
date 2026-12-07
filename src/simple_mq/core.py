@@ -79,9 +79,10 @@ class SimpleMQ:
     def dequeue(self) -> str | None:
         """Dequeue one message from the queue. Return None if queue was empty."""
         value = self.conn.lpop(self._redis_key)
-        if value is not None:
+        if isinstance(value, bytes):
+            # Connections without decode_responses return raw bytes
             return value.decode("utf8")
-        return None
+        return value
 
     def dequeue_bulk(self, max_messages: int | None = None) -> list[str]:
         """Dequeue a list of message from the queue.
