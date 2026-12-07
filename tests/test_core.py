@@ -48,7 +48,7 @@ class TestPQueue(unittest.TestCase):
             self.q.enqueue(x)
         self.assertEqual(self.q.size(), len(x_list))
 
-        y_list = list()
+        y_list = []
         while True:
             y = self.q.dequeue()
             if y is not None:
@@ -62,7 +62,7 @@ class TestPQueue(unittest.TestCase):
         x_list = ["apple", "kiwi", "lemon"]
         self.q.enqueue_bulk(x_list)
 
-        y_list = list()
+        y_list = []
         while True:
             y = self.q.dequeue()
             if y is not None:
